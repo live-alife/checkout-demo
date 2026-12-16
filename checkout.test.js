@@ -7,3 +7,6 @@ test('SAVE20 takes $20 off', () => assert.equal(total([3500], 'SAVE20'), 1500));
 test('a discount cannot make the total negative', () => {
   assert.equal(total([1500], 'SAVE20'), 0);
 });
+test('a discount equal to the subtotal yields zero', () => {
+  assert.equal(total([2000], 'SAVE20'), 0);
+});
